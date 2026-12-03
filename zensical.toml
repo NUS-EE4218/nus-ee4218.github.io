@@ -1,0 +1,36 @@
+[project]
+site_name = "EE4218 Labs"
+site_url = "https://nus-ee4218.github.io"
+docs_dir = "docs"
+site_dir = "site"
+extra_css = ["stylesheets/extra.css"]
+extra_javascript = [
+  "javascripts/mathjax.js",
+  "https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js",
+]
+
+[project.theme]
+variant = "classic"
+custom_dir = "overrides"
+features = ["content.tooltips"]
+font.text = "Merriweather"
+palette.scheme = "nus"
+
+[project.markdown_extensions]
+pymdownx.arithmatex.generic = true
+pymdownx.highlight.anchor_linenums = true
+pymdownx.highlight.line_spans = "__span"
+pymdownx.highlight.pygments_lang_class = true
+pymdownx.inlinehilite = {}
+pymdownx.snippets = {}
+pymdownx.caret = {}   # superscript, e.g. x^2^
+pymdownx.tilde = {}   # subscript, e.g. H~2~O
+pymdownx.superfences = {}
+abbr = {}
+attr_list = {}
+admonition = {}
+footnotes = {}
+pymdownx.details = {}
+pymdownx.blocks.caption = {}
+md_in_html = {}
+pymdownx.tabbed.alternate_style = true

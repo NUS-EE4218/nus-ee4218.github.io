@@ -43,7 +43,7 @@ Some notes on how to use Serial and Ethernet are given below.
 
     Use a terminal program and connect to the appropriate COM/tty/serial port as you did in assignment 1, baud rate of 115200. You will see the various boot messages.
 
-    If using Windows on your laptop/PC, RealTerm can be used for this purpose, but it is not great to be used like a conventional high-level terminal, though it is great for low-level debugging. RealTerm shows all characters by default, including non-printable ones, which makes it look messy. In the display tab, change it to ANSI to make it operate like a normal terminal. Even then, it is not great for the purpose. It is suggested to use another terminal program such as the Serial funcionality of [MobaXterm Home Editon](https://mobaxterm.mobatek.net/download.html).
+    SomeTerm can be used for this purpose. Switch to the **xterm** view so that it operates like a normal terminal. Other terminal programs such as the Serial functionality of [MobaXterm Home Edition](https://mobaxterm.mobatek.net/download.html) are fine too.
 
     Eventually, it will throw up a login prompt. Username is _ubuntu_ and password is the same as the one used for downloading the archive.
 

@@ -27,7 +27,7 @@ Click **Next** and click **Finish**.
 
 You will now be presented with the workspace. Under the platform project, click on platform.spr. Click on Board Support Package under standalone on psu\_cortexa53\_0. You can now modify BSP settings if need be (though defaults should be fine), such as including various libraries, selecting the drivers to be used for various peripherals, selecting the std\_in and std\_out peripherals (which should both be psu\_uart1), etc.
 
-You can import examples for the various peripherals. For a start, we can run an example program for psu\_uart1, which is the peripheral we will be using for basic input/output (and will interact with the serial terminal/console program, e.g., RealTerm).
+You can import examples for the various peripherals. For a start, we can run an example program for psu\_uart1, which is the peripheral we will be using for basic input/output (and will interact with the serial terminal/console program, e.g., SomeTerm).
 
 ![](3_Using_Vitis/Example_Programs.png)
 
@@ -43,7 +43,7 @@ It will prompt you with a dialog box. Select **Always build platform with applic
 
 Wait for the build to be completed.
 
-Make sure that you connect the micro USB cable to your computer and the board. Make sure that the board is powered on via the adaptor (it is not powered via USB). RealTerm (or another serial terminal program) should be opened and the correct port number should be selected (the lowest numbered among the multiple COM/ttys detected corresponding to the board).
+Make sure that you connect the micro USB cable to your computer and the board. Make sure that the board is powered on via the adaptor (it is not powered via USB). SomeTerm (or another serial terminal program) should be opened and connected to the correct port (the lowest numbered among the multiple COM/ttys detected corresponding to the board).
 
 We can run the program by clicking **Run** as shown below (Debug is also ok, if we want debug controls such as single stepping). If you are getting errors (likely during a second run), try running again.
 
@@ -54,7 +54,7 @@ We can run the program by clicking **Run** as shown below (Debug is also ok, if 
 
 For future runs, if your hardware configurations has not been changed, you can uncheck the 'Reset Entire System' and 'Program Device' which may save some time.
 
-If the program ran successfully, you can see something similar to the screenshot below in your serial terminal (console) program such as RealTerm. The formatting could appear a bit different depending on the terminal program and CR/LF settings.
+If the program ran successfully, you can see something similar to the screenshot below in your serial terminal (console) program such as SomeTerm. The formatting could appear a bit different depending on the terminal program and CR/LF settings.
 
 ![](3_Using_Vitis/Successful_Run.png).
 
@@ -75,4 +75,4 @@ Build, Run and see the results, which should show a success message in the seria
 
 Simple input/output : Write a simple program in Vitis to read a character from the console and print that character to the console (echo).
 
-Essentially, you sent out a character from RealTerm console to PSU\_UART1 on the Kria board. The C program running on ARM Cortex A53 reads it from the PSU\_UART1 input buffer (using scanf or UART driver functions), and writes it to the PSU\_UART1 output buffer (using printf or UART driver functions). The PSU\_UART1 will send it over to the RealTerm console, which will then display it.
+Essentially, you sent out a character from SomeTerm console to PSU\_UART1 on the Kria board. The C program running on ARM Cortex A53 reads it from the PSU\_UART1 input buffer (using scanf or UART driver functions), and writes it to the PSU\_UART1 output buffer (using printf or UART driver functions). The PSU\_UART1 will send it over to the SomeTerm console, which will then display it.

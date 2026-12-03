@@ -11,7 +11,7 @@ This manual contains step-by-step instructions on how to create a hardware platf
 
 [Software development using Vitis](3_Using_Vitis.md) - This page describes how to use Vitis IDE to create a C program to run on the Cortex A53 processor and interacting with the peripherals we have integrated in the step above. If you are using Vitis version <= 2023.2, please follow the instructions for [Software development using Vitis Classic](3_Using_Vitis_Classic.md) instead.
 
-[Serial Console - RealTerm](4_Serial_Console.md) - This page describes how to use RealTerm, the recommended console program (you are free to use other serial terminal programs or even have your own program for the purpose, e.g., a custom Python code using PySerial library) to send and receive information to the program running on the Cortex A53 processor through UART.
+[Serial Console - SomeTerm](4_Serial_Console.md) - This page describes how to use SomeTerm, the recommended console program (you are free to use other serial terminal programs or even have your own program for the purpose, e.g., a custom Python code using PySerial library) to send and receive information to the program running on the Cortex A53 processor through UART.
 
 [Performance analysis](5_Performance_Analysis.md) - This page describes some general approaches to performance analysis, as well as the specific approach followed in the assignment, which is using an AXI Timer peripheral as well as (optionally) using TCF-profiler.
 
@@ -25,14 +25,14 @@ The matrix **A** is a 64 x 8 matrix given in A.csv (CSV = comma-separated values
 
 The matrix **B** is an 8 x 1 matrix given in B.csv, encoded in a similar manner as A.csv. 
 
-These two files should be sent from RealTerm (or another terminal program) to your C program running on board. Your C program should 
+These two files should be sent from SomeTerm (or another terminal program) to your C program running on board. Your C program should 
 
 * **receive matrices A and B** into a local array/arrays (either a single array for A and B together or separate arrays);
 * pass it through the AXI Stream FIFO configured in **loopback** mode - no processing done in hardware/PL, for now;
 * **compute** the result matrix, **RES** = **A**\***B**/**256**;
-* **send RES back** from the board to the PC (RealTerm).
+* **send RES back** from the board to the PC (SomeTerm).
 
-The received result should be **captured into a file** via RealTerm. The name of the file has to be “RES.csv”. You can compare the RES.csv with Labels.csv on your PC using an Excel-like program (i.e., Labels.csv should not be sent to the board). Do you observe any pattern?
+The received result should be **captured into a file** via SomeTerm. The name of the file has to be “RES.csv”. You can compare the RES.csv with Labels.csv on your PC using an Excel-like program (i.e., Labels.csv should not be sent to the board). Do you observe any pattern?
 
 Further, you should integrate an **AXI Timer** into your block design, and modify your software C code to report
 
@@ -50,7 +50,7 @@ Upload the (only those files you have created/modified, not the entire project f
 * .xsa file
 * .c/.h files
 * input/output test files
-* a text file that mentions the time taken in cycles or milliseconds (you should be able to convert between the two easily anyway) - this info can be copy-pasted from the realterm console to a text file
+* a text file that mentions the time taken in cycles or milliseconds (you should be able to convert between the two easily anyway) - this info can be copy-pasted from the SomeTerm console to a text file
 * a screenshot of the profiling output (optional, if you have done profiling) to Canvas by 11:59 PM, **21 Feb 2026**.
 You will also be required to do a demonstration in **Week 7** based on what you submitted at the point of the assignment deadline, not the version you may have improved after the deadline.
 

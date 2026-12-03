@@ -70,7 +70,7 @@ Open Vitis > create a new workspace (using the previous one is also ok) > create
 
 The application project (say, Hello World) main file contents should be replaced by test_dma_myip_v1_0.c to test the coprocessor for adding numbers. Note the close parallel it has with test_fifo_myip_v1_0.c. You can make appropriate changes to this file to deal with different input and output sizes if your coprocessor functionality is different.
 
-Now, create a run configuration, open the serial console program (e.g., RealTerm), and run.
+Now, create a run configuration, open the serial console program (e.g., SomeTerm), and run.
 
 You can also use interrupts like that described for AXI Stream FIFO.
 

@@ -44,6 +44,6 @@ Open Vitis > create a new workspace (using the previous one is also ok) > create
 
 The application project (say, Hello World) main file contents should be replaced by test_fifo_myip_v1_0.c to test the coprocessor for adding numbers. You can make appropriate changes to this file to deal with different input and output sizes if your coprocessor functionality is different.
 
-Now, create a run configuration, open the serial console program (e.g., RealTerm), and run.
+Now, create a run configuration, open the serial console program (e.g., SomeTerm), and run.
 
 If you wish to use interrupts, you need to make sure that there is a connection from the interrupt of axi_fifo_mm_s_0 to pl_ps_irq0 of zynq_ultra_ps_e_0. There is a built-in example program for axi_fifo_mm_s using interrupts, which can be combined appropriately with test_fifo_myip_v1_0.c to have interrupt-based communication. However, note that interrupts are useful only if the processor is doing some other meaningful work while the coprocessor is doing computations.

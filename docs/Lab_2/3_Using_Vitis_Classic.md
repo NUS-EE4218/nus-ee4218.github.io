@@ -26,7 +26,7 @@ In the next screen, click on the **Create a new platfo.... (XSA)** tab. The clic
 
 You will now be presented with the workspace. Under the platform project, click on platform.spr. Click on Board Support Package under standalone on psu\_cortexa53\_0. You can now modify BSP settings if need be (though defaults should be fine), such as including various libraries, selecting the drivers to be used for various peripherals, selecting the std\_in and std\_out peripherals (which should both be psu\_uart1), etc.
 
-You can import examples for the various peripherals. For a start, we can run an example program for psu\_uart1, which is the peripheral we will be using for basic input/output (and will interact with the serial console program, e.g., RealTerm).
+You can import examples for the various peripherals. For a start, we can run an example program for psu\_uart1, which is the peripheral we will be using for basic input/output (and will interact with the serial console program, e.g., SomeTerm).
 
 ![](3_Using_Vitis_Classic/image-31fce479-082f-47b2-b9e2-c04f8adc34ff.png)
 
@@ -60,7 +60,7 @@ Not using FSBL - more prone to debugger hanging. This can be used even when FSBL
 
 ![](3_Using_Vitis_Classic/image-fe3eca35-4cc1-409a-bd70-4170984034e0.png)
 
-Make sure that you connect the micro USB cable to your computer and the board. Make sure that the board is powered on via the adaptor (it is not powered via USB). RealTerm should be opened and the correct port number should be selected (the lowest numbered among the multiple COM/ttys detected corresponding to the board).
+Make sure that you connect the micro USB cable to your computer and the board. Make sure that the board is powered on via the adaptor (it is not powered via USB). SomeTerm (or another serial terminal program) should be opened and connected to the correct port (the lowest numbered among the multiple COM/ttys detected corresponding to the board).
 
 Once that is done, you can click **Apply** and then **Run**. If an Overwrite Boot Mode warning appears, click Yes.
 
@@ -90,7 +90,7 @@ https://support.xilinx.com/s/question/0D52E00006pW5zTSAS/error-memory-write-erro
 
 For future runs until you disconnect the FPGA (or until you update the bitstream using Vivado), you can uncheck 'Reset Entire System' and 'Program FPGA, and click **Apply**. Otherwise, the FPGA will be re-programmed every time you run a program, which is not necessary. You can also leave these two options permanently unchecked if you program the FPGA through **Xilinx Tools** -> **Program FPGA**.
 
-You should now be able to see the Hello World printed on RealTerm console (the exact message will be different). 
+You should now be able to see the Hello World printed on SomeTerm console (the exact message will be different). 
 
 ![](3_Using_Vitis_Classic/image-da8091c4-ab9a-4d61-9381-5191f2c22ff7.png)
 
@@ -125,4 +125,4 @@ Run and see the results, which should show a success message in the Serial (UART
 
 Simple input/output : Write a simple program in Vitis to read a character from the console and print that character to the console (echo).
 
-Essentially, you sent out a character from RealTerm console to PSU\_UART1 on the Kria board. The C program running on ARM Cortex A53 reads it from the PSU\_UART1 input buffer (using scanf or UART driver functions), and writes it to the PSU\_UART1 output buffer (using printf or UART driver functions). The PSU\_UART1 will send it over to the RealTerm console, which will then display it.
+Essentially, you sent out a character from SomeTerm console to PSU\_UART1 on the Kria board. The C program running on ARM Cortex A53 reads it from the PSU\_UART1 input buffer (using scanf or UART driver functions), and writes it to the PSU\_UART1 output buffer (using printf or UART driver functions). The PSU\_UART1 will send it over to the SomeTerm console, which will then display it.

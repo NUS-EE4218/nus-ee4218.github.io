@@ -3,3 +3,5 @@ rv32i_pipeline/--extra-headers={'Ocp-Apim-Subscription-Key': 'b1aeaa058ede4964af
 *.vcd
 *.vvp
 *.out
+site/
+.cache/

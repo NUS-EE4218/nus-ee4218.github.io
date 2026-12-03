@@ -9,7 +9,7 @@ Once you have gotten it to work, please attempt the assignment below.
 
 ## Assignment 3
 
-The assignment essentially involves combining Lab 1 and Lab 2, such that the data is streamed from the serial terminal (e.g., RealTerm) to the C code running on ARM Cortex A53, matrix multiplication is performed, and the results are sent back to the serial terminal.
+The assignment essentially involves combining Lab 1 and Lab 2, such that the data is streamed from the serial terminal (e.g., SomeTerm) to the C code running on ARM Cortex A53, matrix multiplication is performed, and the results are sent back to the serial terminal.
 
 The matrix multiplication should be done in 3 different ways as given below, and the time taken (measured using AXI Timer) should be reported in each case.
 
@@ -27,7 +27,7 @@ Please follow the following procedure.
 - Test it thoroughly (behavioral simulation as well as *post-synthesis functional simulation*) using a well-designed testbench. You will have to modify the .mem files and the testbench to deal with the bigger matrix. Some other cases were not tested by the Lab 1 testbench, such as the non-continuous assertion of S_AXIS_TVALID and M_AXIS_TREADY. Hopefully, these should be fine in your design. AXI FIFO is unlikely to do a non-continuous assertion of these signals, whereas some other peripherals such as AXI DMA are likely to.
 - Now, integrate this coprocessor using the same procedure you had followed for the original Lab 1 template coprocessor.  You might want to have a look at the _Modifying the Coprocessor_ page to see how to re-package your modified coprocessor. You will have to modify test_fifo_myip_v1_0.c file as appropriate. Make sure that the Transmit FIFO Depth of AXI Stream FIFO is set correctly (in Vivado), or send the data in multiple tranches from your main program.
   - Once everything works fine using FIFO, try using DMA.
-  - Initially, hard code matrices A and B as initialised arrays to avoid the hassle of having to send data over and over. Later, you should modify it to deal with the data streamed from RealTerm, just as you did for Lab 2.
+  - Initially, hard code matrices A and B as initialised arrays to avoid the hassle of having to send data over and over. Later, you should modify it to deal with the data streamed from SomeTerm, just as you did for Lab 2.
 
 ### Submission Info
 
@@ -43,7 +43,7 @@ Upload an archive containing only the files you have created/modified such as
 - .c/.h file (s)
 - .v/.vhd scaled up RTL and testbench
 - .xdc file (only if you manually inserted/modified any constraints)
-- input/output test files - the .mem files as well as the files sent/received from/by RealTerm (only if you modified them)
+- input/output test files - the .mem files as well as the files sent/received from/by SomeTerm (only if you modified them)
 
 exactly as used for the demo to Canvas within 1 hour of your demo.
 
